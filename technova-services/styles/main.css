@@ -1,0 +1,303 @@
+/* TechNova Services Custom Styles */
+:root {
+  /* Updated color tokens for TechNova Services blue and gray theme */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.35 0.02 240);
+  --card: oklch(0.98 0.01 200);
+  --card-foreground: oklch(0.25 0.03 220);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.35 0.02 240);
+  --primary: oklch(0.35 0.08 220);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.65 0.12 160);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.96 0.01 220);
+  --muted-foreground: oklch(0.45 0.02 240);
+  --accent: oklch(0.65 0.12 160);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.9 0.01 220);
+  --input: oklch(0.98 0.01 220);
+  --ring: oklch(0.65 0.12 160);
+  --radius: 0.5rem;
+}
+
+.dark {
+  /* Updated dark mode colors for TechNova Services theme */
+  --background: oklch(0.08 0.01 240);
+  --foreground: oklch(0.95 0.01 220);
+  --card: oklch(0.12 0.02 240);
+  --card-foreground: oklch(0.95 0.01 220);
+  --popover: oklch(0.08 0.01 240);
+  --popover-foreground: oklch(0.95 0.01 220);
+  --primary: oklch(0.65 0.12 160);
+  --primary-foreground: oklch(0.08 0.01 240);
+  --secondary: oklch(0.2 0.02 240);
+  --secondary-foreground: oklch(0.95 0.01 220);
+  --muted: oklch(0.15 0.02 240);
+  --muted-foreground: oklch(0.65 0.02 240);
+  --accent: oklch(0.65 0.12 160);
+  --accent-foreground: oklch(0.08 0.01 240);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.95 0.01 220);
+  --border: oklch(0.2 0.02 240);
+  --input: oklch(0.15 0.02 240);
+  --ring: oklch(0.65 0.12 160);
+}
+
+/* Custom Tailwind Configuration */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font Family */
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Custom Color Classes */
+.bg-background {
+  background-color: var(--background);
+}
+.bg-foreground {
+  background-color: var(--foreground);
+}
+.bg-card {
+  background-color: var(--card);
+}
+.bg-card-foreground {
+  background-color: var(--card-foreground);
+}
+.bg-primary {
+  background-color: var(--primary);
+}
+.bg-primary-foreground {
+  background-color: var(--primary-foreground);
+}
+.bg-secondary {
+  background-color: var(--secondary);
+}
+.bg-secondary-foreground {
+  background-color: var(--secondary-foreground);
+}
+.bg-muted {
+  background-color: var(--muted);
+}
+.bg-muted-foreground {
+  background-color: var(--muted-foreground);
+}
+.bg-accent {
+  background-color: var(--accent);
+}
+.bg-accent-foreground {
+  background-color: var(--accent-foreground);
+}
+.bg-destructive {
+  background-color: var(--destructive);
+}
+.bg-destructive-foreground {
+  background-color: var(--destructive-foreground);
+}
+
+.text-background {
+  color: var(--background);
+}
+.text-foreground {
+  color: var(--foreground);
+}
+.text-card {
+  color: var(--card);
+}
+.text-card-foreground {
+  color: var(--card-foreground);
+}
+.text-primary {
+  color: var(--primary);
+}
+.text-primary-foreground {
+  color: var(--primary-foreground);
+}
+.text-secondary {
+  color: var(--secondary);
+}
+.text-secondary-foreground {
+  color: var(--secondary-foreground);
+}
+.text-muted {
+  color: var(--muted);
+}
+.text-muted-foreground {
+  color: var(--muted-foreground);
+}
+.text-accent {
+  color: var(--accent);
+}
+.text-accent-foreground {
+  color: var(--accent-foreground);
+}
+.text-destructive {
+  color: var(--destructive);
+}
+.text-destructive-foreground {
+  color: var(--destructive-foreground);
+}
+
+.border-border {
+  border-color: var(--border);
+}
+.border-input {
+  border-color: var(--input);
+}
+.ring-ring {
+  --tw-ring-color: var(--ring);
+}
+
+/* Custom Components */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply bg-primary text-primary-foreground hover:bg-primary/90;
+}
+
+.btn-secondary {
+  @apply bg-secondary text-secondary-foreground hover:bg-secondary/90;
+}
+
+.btn-outline {
+  @apply border border-border bg-background hover:bg-muted;
+}
+
+.card {
+  @apply bg-card text-card-foreground rounded-lg border border-border shadow-sm;
+}
+
+/* Admin Dashboard Styles */
+.nav-link {
+  @apply flex items-center space-x-3 px-4 py-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors;
+}
+
+.nav-link.active {
+  @apply bg-primary/10 text-primary font-medium;
+}
+
+.section {
+  @apply hidden;
+}
+
+.section.active {
+  @apply block;
+}
+
+/* Table styles */
+table {
+  @apply min-w-full;
+}
+
+table th {
+  @apply text-sm font-medium text-muted-foreground;
+}
+
+table td {
+  @apply text-sm;
+}
+
+/* Chart containers */
+canvas {
+  @apply max-h-64;
+}
+
+/* Toggle switch styles */
+.peer:checked ~ .peer-checked\:bg-primary {
+  background-color: var(--primary);
+}
+
+/* Responsive sidebar */
+@media (max-width: 1024px) {
+  #sidebar {
+    @apply fixed;
+  }
+}
+
+/* Loading states */
+.loading {
+  @apply animate-pulse;
+}
+
+.loading-skeleton {
+  @apply bg-muted rounded animate-pulse;
+}
+
+/* Focus states */
+.focus-visible {
+  @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+}
+
+/* Hover effects */
+.hover-lift {
+  @apply transition-transform hover:scale-105 hover:-translate-y-1;
+}
+
+.hover-glow {
+  @apply transition-shadow hover:shadow-lg;
+}
+
+/* Responsive utilities */
+@media (max-width: 640px) {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    @apply mx-2;
+  }
+
+  table {
+    @apply text-xs;
+  }
+
+  .grid {
+    @apply grid-cols-1;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Loading states for charts */
+.chart-loading {
+  @apply flex items-center justify-center h-64 text-muted-foreground;
+}
+
+/* Status badges */
+.status-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+/* Action buttons */
+.action-btn {
+  @apply p-2 rounded-lg transition-colors;
+}
+
+.action-btn:hover {
+  @apply bg-muted/50;
+}

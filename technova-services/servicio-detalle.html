@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Servicio - TechNova Services</title>
+    <meta name="description" content="Conoce todos los detalles de nuestros servicios tecnológicos y contrata el que mejor se adapte a tus necesidades.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="bg-background text-foreground font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-sm border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center mr-3">
+                            <i data-lucide="zap" class="w-5 h-5 text-primary-foreground"></i>
+                        </div>
+                        <span class="text-xl font-bold text-foreground">TechNova Services</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-muted-foreground hover:text-foreground transition-colors">Inicio</a>
+                        <a href="servicios.html" class="text-primary font-medium hover:text-primary/80 transition-colors">Servicios</a>
+                        <a href="index.html#nosotros" class="text-muted-foreground hover:text-foreground transition-colors">Nosotros</a>
+                        <a href="index.html#contacto" class="text-muted-foreground hover:text-foreground transition-colors">Contacto</a>
+                        <a href="admin/login.html" class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">Admin</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-muted-foreground hover:text-foreground p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-muted-foreground hover:text-foreground">Inicio</a>
+                <a href="servicios.html" class="block px-3 py-2 text-primary font-medium">Servicios</a>
+                <a href="index.html#nosotros" class="block px-3 py-2 text-muted-foreground hover:text-foreground">Nosotros</a>
+                <a href="index.html#contacto" class="block px-3 py-2 text-muted-foreground hover:text-foreground">Contacto</a>
+                <a href="admin/login.html" class="block px-3 py-2 bg-primary text-primary-foreground rounded-lg mx-3 mt-4 text-center">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="py-4 bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center space-x-2 text-sm" id="breadcrumb">
+                <a href="index.html" class="text-muted-foreground hover:text-foreground transition-colors">Inicio</a>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-muted-foreground"></i>
+                <a href="servicios.html" class="text-muted-foreground hover:text-foreground transition-colors">Servicios</a>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-muted-foreground"></i>
+                <span class="text-foreground font-medium" id="service-breadcrumb">Cargando...</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Service Detail -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Loading State -->
+            <div id="loading-state" class="animate-pulse">
+                <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                    <div class="loading-skeleton aspect-video rounded-2xl"></div>
+                    <div class="space-y-6">
+                        <div class="loading-skeleton h-8 w-3/4"></div>
+                        <div class="loading-skeleton h-4 w-1/4"></div>
+                        <div class="loading-skeleton h-20 w-full"></div>
+                        <div class="loading-skeleton h-12 w-1/2"></div>
+                        <div class="loading-skeleton h-10 w-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Content -->
+            <div id="service-content" class="hidden">
+                <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                    <!-- Service Image -->
+                    <div class="relative">
+                        <div class="aspect-video rounded-2xl overflow-hidden shadow-2xl">
+                            <img id="service-image" src="/placeholder.svg" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <div id="promotion-badge" class="hidden absolute top-4 right-4 bg-destructive text-destructive-foreground px-4 py-2 rounded-full font-medium">
+                            ¡Oferta Especial!
+                        </div>
+                    </div>
+
+                    <!-- Service Info -->
+                    <div class="space-y-8">
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <span id="service-category" class="px-3 py-1 bg-muted rounded-full text-sm font-medium"></span>
+                                <div id="service-availability" class="flex items-center space-x-2 text-sm text-muted-foreground">
+                                    <i data-lucide="package" class="w-4 h-4"></i>
+                                    <span></span>
+                                </div>
+                            </div>
+                            <h1 id="service-title" class="text-4xl lg:text-5xl font-bold text-balance"></h1>
+                            <p id="service-description" class="text-xl text-muted-foreground text-pretty"></p>
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="bg-card rounded-2xl p-6 border border-border">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-2xl font-bold">Precio</h3>
+                                <div id="service-price" class="text-3xl font-bold text-primary"></div>
+                            </div>
+                            <div class="space-y-3 text-sm text-muted-foreground">
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-primary"></i>
+                                    <span>Incluye consultoría inicial</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-primary"></i>
+                                    <span>Soporte técnico 30 días</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-primary"></i>
+                                    <span>Garantía de satisfacción</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Button -->
+                        <button id="hire-service-btn" class="w-full bg-primary text-primary-foreground py-4 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-colors">
+                            Contratar Servicio
+                        </button>
+
+                        <!-- Contact Info -->
+                        <div class="bg-muted/50 rounded-2xl p-6">
+                            <h4 class="font-semibold mb-4">¿Tienes preguntas?</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <i data-lucide="phone" class="w-4 h-4 text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium">Llámanos</div>
+                                        <div class="text-sm text-muted-foreground">+1 (555) 123-4567</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <i data-lucide="mail" class="w-4 h-4 text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium">Escríbenos</div>
+                                        <div class="text-sm text-muted-foreground">contacto@technovaservices.com</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Details -->
+                <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                    <!-- Features -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <div>
+                            <h2 class="text-3xl font-bold mb-6">Características del Servicio</h2>
+                            <div id="service-features" class="grid sm:grid-cols-2 gap-4">
+                                <!-- Features will be loaded here -->
+                            </div>
+                        </div>
+
+                        <div>
+                            <h2 class="text-3xl font-bold mb-6">Descripción Detallada</h2>
+                            <div id="service-detailed-description" class="prose prose-lg max-w-none text-muted-foreground">
+                                <!-- Detailed description will be loaded here -->
+                            </div>
+                        </div>
+
+                        <div>
+                            <h2 class="text-3xl font-bold mb-6">Proceso de Trabajo</h2>
+                            <div id="service-process" class="space-y-4">
+                                <!-- Process steps will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Service Stats -->
+                        <div class="card p-6">
+                            <h3 class="font-semibold mb-4">Estadísticas</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between">
+                                    <span class="text-muted-foreground">Tiempo de entrega</span>
+                                    <span id="delivery-time" class="font-medium">2-4 semanas</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-muted-foreground">Revisiones incluidas</span>
+                                    <span class="font-medium">3</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-muted-foreground">Garantía</span>
+                                    <span class="font-medium">6 meses</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-muted-foreground">Soporte</span>
+                                    <span class="font-medium">30 días</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="card p-6">
+                            <h3 class="font-semibold mb-4">Tecnologías</h3>
+                            <div id="service-tags" class="flex flex-wrap gap-2">
+                                <!-- Tags will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Related Services -->
+                        <div class="card p-6">
+                            <h3 class="font-semibold mb-4">Servicios Relacionados</h3>
+                            <div id="related-services" class="space-y-3">
+                                <!-- Related services will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Not Found -->
+            <div id="service-not-found" class="hidden text-center py-16">
+                <div class="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="alert-circle" class="w-12 h-12 text-muted-foreground"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">Servicio no encontrado</h2>
+                <p class="text-muted-foreground mb-8">El servicio que buscas no existe o ha sido removido.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="servicios.html" class="btn btn-primary">Ver Todos los Servicios</a>
+                    <a href="index.html" class="btn btn-outline">Volver al Inicio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-card border-t border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center mr-3">
+                            <i data-lucide="zap" class="w-5 h-5 text-primary-foreground"></i>
+                        </div>
+                        <span class="text-xl font-bold">TechNova Services</span>
+                    </div>
+                    <p class="text-muted-foreground text-sm">
+                        Transformamos ideas en realidades digitales con soluciones tecnológicas innovadoras.
+                    </p>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h3 class="font-semibold mb-4">Servicios</h3>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="servicios.html" class="hover:text-foreground transition-colors">Desarrollo Web</a></li>
+                        <li><a href="servicios.html" class="hover:text-foreground transition-colors">Apps Móviles</a></li>
+                        <li><a href="servicios.html" class="hover:text-foreground transition-colors">Consultoría</a></li>
+                        <li><a href="servicios.html" class="hover:text-foreground transition-colors">Soporte Técnico</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <h3 class="font-semibold mb-4">Empresa</h3>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li><a href="index.html#nosotros" class="hover:text-foreground transition-colors">Nosotros</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Equipo</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Carreras</a></li>
+                        <li><a href="index.html#contacto" class="hover:text-foreground transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="font-semibold mb-4">Newsletter</h3>
+                    <p class="text-sm text-muted-foreground mb-4">
+                        Suscríbete para recibir las últimas noticias y actualizaciones.
+                    </p>
+                    <form class="space-y-2">
+                        <input type="email" placeholder="Tu email" class="w-full px-3 py-2 text-sm rounded-lg border border-border bg-background focus:ring-2 focus:ring-ring focus:border-transparent">
+                        <button type="submit" class="w-full bg-primary text-primary-foreground py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
+                            Suscribirse
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-border mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center">
+                <p class="text-sm text-muted-foreground">
+                    © 2024 TechNova Services. Todos los derechos reservados.
+                </p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Privacidad</a>
+                    <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Términos</a>
+                    <a href="#" class="text-sm text-muted-foreground hover:text-foreground transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hire Service Modal -->
+    <div id="hire-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-card rounded-2xl p-8 max-w-md w-full shadow-2xl">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="check-circle" class="w-8 h-8 text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">¡Excelente elección!</h3>
+                    <p class="text-muted-foreground">Nos pondremos en contacto contigo pronto para comenzar tu proyecto.</p>
+                </div>
+                
+                <form id="hire-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Nombre completo</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:ring-2 focus:ring-ring focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" required class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:ring-2 focus:ring-ring focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Teléfono</label>
+                        <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:ring-2 focus:ring-ring focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Mensaje (opcional)</label>
+                        <textarea rows="3" class="w-full px-4 py-3 rounded-lg border border-border bg-background focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="Cuéntanos más sobre tu proyecto..."></textarea>
+                    </div>
+                    
+                    <div class="flex gap-3 pt-4">
+                        <button type="button" id="close-modal" class="flex-1 btn btn-outline">Cancelar</button>
+                        <button type="submit" class="flex-1 btn btn-primary">Enviar Solicitud</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/servicios.js"></script>
+    <script src="js/servicio-detalle.js"></script>
+</body>
+</html>
